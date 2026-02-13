@@ -1,0 +1,175 @@
+/* ===============================
+   PROJECTS SECTION
+================================ */
+.projects {
+  min-height: 100vh;
+  background: #0f0f0f;
+  color: #ffffff;
+  padding: 70px 20px 120px;
+}
+
+/* ---------- HEADER ---------- */
+.projects-header {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto 60px;
+}
+
+.projects-tag {
+  color: #9fa8ff;
+  font-size: 15px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.projects-header h2 {
+  font-size: clamp(32px, 5vw, 52px);
+  margin-bottom: 16px;
+}
+
+.projects-header p {
+  font-size: 16px;
+  color: #cfcfcf;
+  line-height: 1.7;
+}
+
+/* ---------- GROUP ---------- */
+.projects-group {
+  max-width: 1200px;
+  margin: 0 auto 90px;
+  text-align: center;
+}
+
+.projects-group-title {
+  font-size: 26px;
+  margin-bottom: 35px;
+  color: #9fa8ff;
+}
+
+/* ---------- CARDS GRID ---------- */
+.projects-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 300px));
+  gap: 28px;
+  justify-content: center;
+}
+
+/* ===============================
+   PROJECT CARD (PREMIUM)
+================================ */
+.project-card {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.05),
+    rgba(255, 255, 255, 0.02)
+  );
+  border-radius: 20px;
+  padding: 34px 26px;
+  text-align: left;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+
+  transition: 
+    transform 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.45s ease,
+    border 0.45s ease;
+}
+
+/* Active card outline (optional) */
+/* .project-card.active {
+  border: 1px solid rgba(159, 168, 255, 0.4);
+} */
+
+/* ---------- PREMIUM HOVER ---------- */
+.project-card:hover {
+  transform: translateY(-14px) scale(1.02);
+  border: 1px solid rgba(159, 168, 255, 0.45);
+
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(159, 168, 255, 0.18),
+    0 0 40px rgba(159, 168, 255, 0.28);
+}
+
+/* Glow shine */
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at top left,
+    rgba(159, 168, 255, 0.18),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+/* ---------- TEXT ---------- */
+.project-card h4 {
+  font-size: 20px;
+  margin-bottom: 14px;
+  transition: color 0.3s ease;
+}
+
+.project-card p {
+  font-size: 15px;
+  color: #d1d1d1;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.project-card:hover h4 {
+  color: #9fa8ff;
+}
+
+/* ---------- LINKS ---------- */
+.project-links {
+  display: flex;
+  gap: 16px;
+}
+
+.project-links a {
+  color: #9fa8ff;
+  font-size: 18px;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.project-links a:hover {
+  transform: scale(1.25);
+  color: #ffffff;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+  .projects {
+    padding: 60px 16px 100px;
+  }
+
+  .project-card:hover {
+    transform: translateY(-6px);
+  }
+}
+
+@media (max-width: 480px) {
+  .projects-group-title {
+    font-size: 22px;
+  }
+
+  .project-card {
+    padding: 28px 22px;
+  }
+}
